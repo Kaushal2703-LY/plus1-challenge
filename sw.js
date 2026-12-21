@@ -1,8 +1,9 @@
-const CACHE = "plus1-v4";
-const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
+const CACHE = "plus1-v5";
+const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/apple-touch-icon-dark.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 
 self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  // cache: "reload" skips the browser's own HTTP cache, so a new version never installs old files
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", e => {
@@ -13,9 +14,11 @@ self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  // the page itself: try the network first so updates arrive, fall back to the cached copy offline
+  // the page itself: always ask the network for the newest copy, fall back to the cached one offline
   if (req.mode === "navigate") {
-    e.respondWith(fetch(req).then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put("index.html", copy)); return res; }).catch(() => caches.match("index.html")));
+    e.respondWith(fetch(url.origin + url.pathname, { cache: "no-cache", credentials: "same-origin" })
+      .then(res => { if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put("index.html", copy)); } return res; })
+      .catch(() => caches.match("index.html")));
     return;
   }
   // fonts and app files: serve from cache, refresh in the background
