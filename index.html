@@ -276,7 +276,7 @@ footer{padding:26px 0 max(40px,calc(env(safe-area-inset-bottom) + 20px));color:v
 .pill.hot{animation:hot 1.6s ease-in-out infinite}
 @keyframes hot{50%{box-shadow:0 0 18px rgba(255,90,31,.6)}}
 .mv.justdone .n{animation:pop .45s}
-.stat b{display:inline-block}
+.stat b{transform-origin:left center}
 .stat.bump b{animation:pop .45s}
 .ver{font-size:12px;color:var(--muted);margin-top:10px;opacity:.8}
 textarea.code{width:100%;min-height:70px;font:13px/1.4 ui-monospace,monospace;color:var(--ink);background:var(--s2);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px;margin-top:8px}
@@ -427,7 +427,7 @@ const HYPE_PLANK=["Breathe. You've got this.","Hips level. Stay strong.","Halfwa
 const LEVELS=[[0,"Spark"],[250,"Ember"],[700,"Flame"],[1400,"Blaze"],[2400,"Inferno"],[3975,"Phoenix"]];
 const PACES=[.5,.75,1,1.25,1.5,1.75,2,2.5,3,3.5,4,4.5,5,6];
 const KEY="plus1-challenge-v1";
-const VERSION="5 · dark glow";
+const VERSION="6 · dark glow";
 const $=id=>document.getElementById(id);
 const amt=(m,d)=>m.b+m.s*(d-1);
 const pad2=n=>String(n).padStart(2,"0");

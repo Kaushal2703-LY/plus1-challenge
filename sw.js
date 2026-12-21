@@ -1,4 +1,4 @@
-const CACHE = "plus1-v5";
+const CACHE = "plus1-v6";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/apple-touch-icon-dark.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 
 self.addEventListener("install", e => {
