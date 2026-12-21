@@ -35,7 +35,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
  background-image:linear-gradient(rgba(200,255,61,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(200,255,61,.22) 1px,transparent 1px);background-size:44px 44px;animation:scroll 3.5s linear infinite;
  -webkit-mask-image:linear-gradient(to top,#000 10%,transparent 90%);mask-image:linear-gradient(to top,#000 10%,transparent 90%)}
 .bars:before,.bars:after{content:"";position:absolute;top:8%;bottom:30%;width:4px;border-radius:4px;background:var(--lime);box-shadow:var(--glow),0 0 50px rgba(200,255,61,.35);z-index:-1;opacity:.75;animation:flick 4s ease-in-out infinite}
-.bars:before{left:10px}.bars:after{right:10px;animation-delay:-2s}
+.bars:before{left:3px}.bars:after{right:3px;animation-delay:-2s}
 @keyframes scroll{to{background-position:0 44px}}
 @keyframes breathe{50%{opacity:.6;transform:scale(1.08)}}
 @keyframes flick{0%,100%{opacity:.75}45%{opacity:.75}47%{opacity:.25}49%{opacity:.8}}
@@ -681,8 +681,8 @@ let reg=null;
 function checkUpdate(){try{reg&&reg.update()}catch(e){}}
 if("serviceWorker" in navigator){
  addEventListener("load",()=>navigator.serviceWorker.register("sw.js").then(r=>{reg=r}).catch(()=>{}));
- let reloaded=false;
- navigator.serviceWorker.addEventListener("controllerchange",()=>{if(reloaded||wkOpen())return;reloaded=true;location.reload()});
+ let reloaded=false;const hadCtrl=!!navigator.serviceWorker.controller;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!hadCtrl||reloaded||wkOpen())return;reloaded=true;location.reload()});
 }
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 }
